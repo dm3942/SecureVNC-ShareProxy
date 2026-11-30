@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="860" viewBox="0 0 1100 860" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+  </defs>
+  <rect width="1100" height="860" fill="#fff"/>
+  <text x="550" y="30" text-anchor="middle" font-size="20" font-weight="600" fill="#222">How a proxied session is set up</text>
+
+  <!-- lifeline heads -->
+  <rect x="90" y="50" width="180" height="44" rx="6" fill="#e3effc" stroke="#1565c0"/>
+  <text x="180" y="77" text-anchor="middle" font-weight="600">User's browser</text>
+  <rect x="460" y="50" width="180" height="44" rx="6" fill="#eee" stroke="#333"/>
+  <text x="550" y="77" text-anchor="middle" font-weight="600">Share Proxy</text>
+  <rect x="830" y="50" width="180" height="44" rx="6" fill="#e6f3e6" stroke="#2e7d32"/>
+  <text x="920" y="77" text-anchor="middle" font-weight="600">SecureVNC Server</text>
+  <line x1="180" y1="94" x2="180" y2="840" stroke="#1565c0" stroke-dasharray="5 4"/>
+  <line x1="550" y1="94" x2="550" y2="840" stroke="#333" stroke-dasharray="5 4"/>
+  <line x1="920" y1="94" x2="920" y2="840" stroke="#2e7d32" stroke-dasharray="5 4"/>
+
+  <!-- phase 1 -->
+  <rect x="20" y="105" width="1060" height="22" fill="#f2f8f2"/>
+  <text x="30" y="121" font-weight="600" fill="#1b5e20">1. The server connects out (always on, before any user)</text>
+  <line x1="918" y1="150" x2="553" y2="150" stroke="#2e7d32" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="735" y="143" text-anchor="middle">TCP 5700, TLS 1.3, both sides show certificates</text>
+  <line x1="918" y1="180" x2="553" y2="180" stroke="#2e7d32" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="735" y="173" text-anchor="middle">HELLO: host name, the server's own settings</text>
+  <rect x="560" y="186" width="250" height="34" rx="4" fill="#fffde7" stroke="#c9b400"/>
+  <text x="570" y="201" font-size="12">Thumbprint in TrustedServers.json and enabled?</text>
+  <text x="570" y="215" font-size="12">No: REJECT, and listed under Waiting for approval</text>
+  <line x1="553" y1="246" x2="918" y2="246" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="735" y="239" text-anchor="middle">WELCOME: server ID, share link, timings</text>
+  <line x1="918" y1="276" x2="553" y2="276" stroke="#2e7d32" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="735" y="269" text-anchor="middle">POLL, held open by the proxy (long poll, 25 s)</text>
+
+  <!-- phase 2 -->
+  <rect x="20" y="290" width="1060" height="22" fill="#e3effc"/>
+  <text x="30" y="306" font-weight="600" fill="#0d47a1">2. The user logs on to the proxy</text>
+  <line x1="182" y1="335" x2="547" y2="335" stroke="#1565c0" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="365" y="328" text-anchor="middle">HTTPS 443: Windows sign-in or user name/password</text>
+  <rect x="560" y="320" width="260" height="34" rx="4" fill="#fffde7" stroke="#c9b400"/>
+  <text x="570" y="335" font-size="12">Windows checks the password; member of</text>
+  <text x="570" y="349" font-size="12">SecureVNC Shared Proxy Users? lockout count</text>
+  <line x1="547" y1="375" x2="182" y2="375" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="365" y="368" text-anchor="middle">/logon/code: 6-digit code (or QR code to enrol)</text>
+  <line x1="182" y1="405" x2="547" y2="405" stroke="#1565c0" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="365" y="398" text-anchor="middle">one-time code from the authenticator app</text>
+  <line x1="547" y1="435" x2="182" y2="435" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="365" y="428" text-anchor="middle">logon cookie (15 min idle, 8 h at most); Your servers</text>
+
+  <!-- phase 3 -->
+  <rect x="20" y="455" width="1060" height="22" fill="#f6f6f6"/>
+  <text x="30" y="471" font-weight="600" fill="#333">3. The user opens a server</text>
+  <line x1="182" y1="500" x2="547" y2="500" stroke="#1565c0" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="365" y="493" text-anchor="middle">/s/&lt;link&gt; connect page, then POST /api/connect</text>
+  <rect x="560" y="482" width="250" height="34" rx="4" fill="#fffde7" stroke="#c9b400"/>
+  <text x="570" y="497" font-size="12">Grants for this user and server; schedule,</text>
+  <text x="570" y="511" font-size="12">expiry; effective rights = server ∩ grants</text>
+  <line x1="553" y1="546" x2="918" y2="546" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="735" y="539" text-anchor="middle">SESSION_REQUEST (the answer to the waiting POLL)</text>
+  <rect x="825" y="554" width="255" height="48" rx="4" fill="#fffde7" stroke="#c9b400"/>
+  <text x="835" y="570" font-size="12">Windows logon on the server, SecureVNC</text>
+  <text x="835" y="584" font-size="12">Users / View-only Users, optional prompt</text>
+  <text x="835" y="598" font-size="12">to the local user</text>
+  <line x1="918" y1="627" x2="553" y2="627" stroke="#2e7d32" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="735" y="620" text-anchor="middle">SESSION_ACCEPT (or SESSION_DENY with a reason)</text>
+  <line x1="918" y1="657" x2="553" y2="657" stroke="#2e7d32" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="735" y="650" text-anchor="middle">new TLS connection to 5700: STREAM_HELLO, then RFB</text>
+
+  <!-- phase 4 -->
+  <rect x="20" y="670" width="1060" height="22" fill="#fdf1e6"/>
+  <text x="30" y="686" font-weight="600" fill="#8a4b00">4. The session runs</text>
+  <line x1="182" y1="720" x2="547" y2="720" stroke="#1565c0" stroke-width="2" marker-start="url(#ab)" marker-end="url(#ab)"/>
+  <text x="365" y="713" text-anchor="middle">WSS 443 /ws/&lt;session&gt; (one-time token)</text>
+  <line x1="553" y1="720" x2="918" y2="720" stroke="#2e7d32" stroke-width="2" marker-start="url(#ag)" marker-end="url(#ag)"/>
+  <text x="735" y="713" text-anchor="middle">RFB over the session stream</text>
+  <rect x="380" y="735" width="340" height="80" rx="4" fill="#fffde7" stroke="#c9b400"/>
+  <text x="390" y="752" font-size="12">The proxy relays and enforces: view-only input filter,</text>
+  <text x="390" y="768" font-size="12">clipboard direction, special keys, bandwidth profile,</text>
+  <text x="390" y="784" font-size="12">file transfers held and scanned, idle and maximum time,</text>
+  <text x="390" y="800" font-size="12">schedule, POLICY_UPDATE when rights change, SESSION_END</text>
+</svg>

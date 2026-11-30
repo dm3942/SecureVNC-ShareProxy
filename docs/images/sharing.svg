@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+  </defs>
+  <rect width="1100" height="430" fill="#fff"/>
+  <text x="550" y="30" text-anchor="middle" font-size="20" font-weight="600" fill="#222">Links: server share links, share session URLs, reconnect grace</text>
+
+  <rect x="30" y="55" width="330" height="355" rx="10" fill="#e3effc" stroke="#1565c0"/>
+  <text x="195" y="80" text-anchor="middle" font-size="15" font-weight="600">Server share link</text>
+  <text x="45" y="104" fill="#0d47a1" font-family="Consolas, monospace" font-size="12">https://proxy/s/&lt;linkId&gt;</text>
+  <text x="45" y="130" fill="#333">One per approved server, shown on the admin</text>
+  <text x="45" y="146" fill="#333">site and logged by the server. It names the</text>
+  <text x="45" y="162" fill="#333">server, it grants nothing on its own:</text>
+  <text x="55" y="186" fill="#333">• the user logs on to the proxy (and code)</text>
+  <text x="55" y="204" fill="#333">• a grant must cover the user and server</text>
+  <text x="55" y="222" fill="#333">• the server checks its own Windows logon</text>
+  <text x="45" y="248" fill="#333">Admins can issue a new link (Rotate link)</text>
+  <text x="45" y="264" fill="#333">or turn it off (Disable link) on Servers.</text>
+  <text x="45" y="294" fill="#333">"Your servers" lists every server the</text>
+  <text x="45" y="310" fill="#333">user's grants cover, so users rarely need</text>
+  <text x="45" y="326" fill="#333">the link itself.</text>
+
+  <rect x="385" y="55" width="330" height="355" rx="10" fill="#fdf1e6" stroke="#c77700"/>
+  <text x="550" y="80" text-anchor="middle" font-size="15" font-weight="600">Share session URL</text>
+  <text x="400" y="104" fill="#8a4b00" font-family="Consolas, monospace" font-size="12">https://proxy/share/&lt;token&gt;</text>
+  <text x="400" y="130" fill="#333">"Share session" in the viewer, only when the</text>
+  <text x="400" y="146" fill="#333">server's entry allows session sharing and the</text>
+  <text x="400" y="162" fill="#333">server's own setting does too.</text>
+  <text x="410" y="186" fill="#333">• invitees log on to the proxy as well</text>
+  <text x="410" y="204" fill="#333">• they watch only: never control, files,</text>
+  <text x="410" y="220" fill="#333">  clipboard, audio or session switching</text>
+  <text x="410" y="238" fill="#333">• valid while the session runs, plus the</text>
+  <text x="410" y="254" fill="#333">  server's grace (ShareSessionUrlGraceMin,</text>
+  <text x="410" y="270" fill="#333">  10 min) if the main session drops</text>
+  <text x="410" y="288" fill="#333">• Stop sharing ends every shared viewer</text>
+  <text x="400" y="316" fill="#333">If the main user reconnects within the grace</text>
+  <text x="400" y="332" fill="#333">(same user, same server), the shared viewers</text>
+  <text x="400" y="348" fill="#333">move to the new session and their countdown</text>
+  <text x="400" y="364" fill="#333">stops.</text>
+
+  <rect x="740" y="55" width="330" height="355" rx="10" fill="#e6f3e6" stroke="#2e7d32"/>
+  <text x="905" y="80" text-anchor="middle" font-size="15" font-weight="600">Reconnect grace (page reload)</text>
+  <text x="755" y="104" fill="#1b5e20" font-family="Consolas, monospace" font-size="12">sessions.reconnectGraceEnabled</text>
+  <text x="755" y="130" fill="#333">Off by default: leaving the viewer page</text>
+  <text x="755" y="146" fill="#333">(reload, closed tab, dropped network) ends</text>
+  <text x="755" y="162" fill="#333">the session at once.</text>
+  <text x="755" y="188" fill="#333">On: the session and its server connection</text>
+  <text x="755" y="204" fill="#333">wait reconnectGraceSeconds (20; 1 to 900).</text>
+  <text x="765" y="228" fill="#333">• same proxy logon and same IP address</text>
+  <text x="765" y="246" fill="#333">  rejoin without a new server logon</text>
+  <text x="765" y="264" fill="#333">• a new one-time WebSocket token per load</text>
+  <text x="765" y="282" fill="#333">• not back in time: the session ends</text>
+  <text x="755" y="308" fill="#333">Audited as session.browserLeft and</text>
+  <text x="755" y="324" fill="#333">session.rejoined. The viewer asks "Leave</text>
+  <text x="755" y="340" fill="#333">site?" before a reload either way. A file</text>
+  <text x="755" y="356" fill="#333">transfer in progress does not survive.</text>
+</svg>
