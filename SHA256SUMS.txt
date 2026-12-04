@@ -1,3 +1,3 @@
-fddb14a32a0c9a934f6aec04b619ab3420df0a5f55fd039c2d5ad87c3ac2c03b  installers/SecureVNCShareProxy-1.5.1.0-x64.msi
+d70fed8fc25f340d56443d4bf5a2d3b75f05b2bd6a7c1906c09209d3775a962e  installers/SecureVNCShareProxy-1.7.0.0-x64.msi
 73b83008239dbe32a326d599c8eda46d249588af596b894b4da2cecb57b08e11  installers/securevnc-1.7.0-setup-64bit.msi
 e7586b455a653e247c9314e682fcf94769ebfd21752f9d7861c5beaf487f3667  installers/securevnc-1.7.0-setup-32bit.msi

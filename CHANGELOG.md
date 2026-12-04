@@ -7,6 +7,21 @@ version in place. Same-version installers refuse to install over each other, so 
 handed out gets a new version (`<Version>` in `src\SecureVNC.ShareProxy\SecureVNC.ShareProxy.csproj`).
 The matching SecureVNC server changes are in `SecureVNC\CHANGELOG.md`.
 
+## 1.7.0: signed, post-quantum TLS in the manual
+
+The version jumps from 1.5.1 to 1.7.0 to match SecureVNC Server 1.7.0. The proxy's own code is
+unchanged.
+
+- **Signed.** `SecureVNCShareProxy.exe` and the MSI are signed by *SecureVNC Project* (SHA-256, with
+  a DigiCert timestamp), the same certificate as SecureVNC. `installeruild-msi.ps1` signs both and
+  checks the signatures; `-Unsigned` skips that for quick test builds.
+- **Post-quantum TLS.** The proxy uses Windows' TLS, so it agrees the hybrid key exchange
+  X25519MLKEM768 with browsers once the computer has `X25519_MLKEM768` first in its TLS group list.
+  New manual section (Installing > Post-quantum TLS) with the tested results and the
+  `Enable-TlsEccCurve` / `Disable-TlsEccCurve` commands. X25519 stays as fallback and the cipher is
+  still TLS_AES_256_GCM_SHA384. Tested: with the group enabled, a client offering X25519MLKEM768 got
+  it; a client offering only X25519 still connected.
+
 ## 1.5.1: a page reload no longer means logging on again
 
 - **The browser logon stays alive while a live session is in use.** Before, only page loads counted as

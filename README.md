@@ -1,6 +1,6 @@
 # SecureVNC Share Proxy
 
-Installers and documentation for SecureVNC Share Proxy 1.5.1. SecureVNC Server 1.7.0. The source
+Installers and documentation for SecureVNC Share Proxy 1.7.0. SecureVNC Server 1.7.0. The source
 is at <https://github.com/dm3942/SecureVNC-ShareProxy-Source>.
 
 Share Proxy lets people use SecureVNC servers from a web browser without opening any inbound port
@@ -12,7 +12,7 @@ architecture, ports, features, the web interface, one-time codes and settings.js
 
 | Installer | For | Size | SHA-256 |
 | --- | --- | --- | --- |
-| [SecureVNCShareProxy-1.5.1.0-x64.msi](installers/SecureVNCShareProxy-1.5.1.0-x64.msi) | Share Proxy service (Windows 11 / Server 2022+, x64) | 38.1 MB | `fddb14a32a0c9a934f6aec04b619ab3420df0a5f55fd039c2d5ad87c3ac2c03b` |
+| [SecureVNCShareProxy-1.7.0.0-x64.msi](installers/SecureVNCShareProxy-1.7.0.0-x64.msi) | Share Proxy service (Windows 11 / Server 2022+, x64) | 38.2 MB | `d70fed8fc25f340d56443d4bf5a2d3b75f05b2bd6a7c1906c09209d3775a962e` |
 | [securevnc-1.7.0-setup-64bit.msi](installers/securevnc-1.7.0-setup-64bit.msi) | SecureVNC Server and Viewer, 64-bit | 3.7 MB | `73b83008239dbe32a326d599c8eda46d249588af596b894b4da2cecb57b08e11` |
 | [securevnc-1.7.0-setup-32bit.msi](installers/securevnc-1.7.0-setup-32bit.msi) | SecureVNC Server and Viewer, 32-bit | 3.2 MB | `e7586b455a653e247c9314e682fcf94769ebfd21752f9d7861c5beaf487f3667` |
 

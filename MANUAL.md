@@ -1,6 +1,6 @@
 # SecureVNC Share Proxy manual
 
-For Share Proxy 1.5.1 and SecureVNC Server 1.5.1. Version changes are in [CHANGELOG.md](CHANGELOG.md).
+For Share Proxy 1.7.0 and SecureVNC Server 1.7.0. Version changes are in [CHANGELOG.md](CHANGELOG.md).
 
 SecureVNC Share Proxy is a Windows service that lets people use SecureVNC servers from a web
 browser, without opening any inbound port on those servers. Each server connects **out** to the
@@ -114,8 +114,8 @@ Requirements: Windows 11 or Windows Server 2022 or later (TLS 1.3 in SChannel), 
 self-contained, so no .NET runtime is needed.
 
 ```powershell
-msiexec /i SecureVNCShareProxy-1.5.1.0-x64.msi
-msiexec /i SecureVNCShareProxy-1.5.1.0-x64.msi /qn ADMIN_ACCOUNT="CONTOSO\Proxy Admins" ADMIN_FIREWALL=1
+msiexec /i SecureVNCShareProxy-1.7.0.0-x64.msi
+msiexec /i SecureVNCShareProxy-1.7.0.0-x64.msi /qn ADMIN_ACCOUNT="CONTOSO\Proxy Admins" ADMIN_FIREWALL=1
 ```
 
 | MSI property | Default | Meaning |
@@ -140,7 +140,7 @@ see [section 7](#7-the-settingsjson-file)).
 
 ### SecureVNC Server
 
-Install `securevnc-1.5.1-setup-64bit.msi` (or `-32bit`) on each computer to be reached. The
+Install `securevnc-1.7.0-setup-64bit.msi` (or `-32bit`) on each computer to be reached. The
 installer creates `SecureVNC Users`, `SecureVNC View-only Users` and `SecureVNC Admins`. If
 `SecureVNC Users` is empty, it reminds you to add members. You can add them in Computer Management
 or from an elevated command prompt:
