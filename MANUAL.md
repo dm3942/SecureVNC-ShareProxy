@@ -149,6 +149,40 @@ or from an elevated command prompt:
 net localgroup "SecureVNC Users" "CONTOSO\OT Engineers" /add
 ```
 
+### Post-quantum TLS (X25519MLKEM768)
+
+The proxy's three ports and the SecureVNC server use Windows' own TLS (SChannel). Windows 11
+24H2/25H2 with KB5089573 or later, and Windows Server 2025 with KB5099536, can agree the hybrid key
+exchange **X25519MLKEM768** (X25519 plus ML-KEM-768) in TLS 1.3, but it is off until it is first in
+the computer's TLS group list. The setting is computer-wide: it applies to the proxy, the SecureVNC
+server and every other program on the computer that uses Windows TLS. The SecureVNC Server 1.7.0
+installer can turn it on (the tick box "Enable post-quantum encryption (X25519MLKEM768) for TLS on
+this computer", or `ENABLE_PQC_TLS=1`); on the proxy computer use the command below.
+
+The table shows what clients get, tested against the Share Proxy on port 443 with OpenSSL 3.5
+(`openssl s_client -connect 127.0.0.1:443 -tls1_3 -groups <groups>`):
+
+| Computer's TLS groups | Client offers only X25519MLKEM768 | Client offers only X25519 | Client offers both (current browsers) |
+| --- | --- | --- | --- |
+| Windows default: curve25519, NistP256, NistP384 | refused | X25519, TLS_AES_256_GCM_SHA384 | X25519, TLS_AES_256_GCM_SHA384 |
+| Post-quantum enabled: **X25519_MLKEM768** first, then the defaults | **X25519MLKEM768**, TLS_AES_256_GCM_SHA384 | X25519, TLS_AES_256_GCM_SHA384 | **X25519MLKEM768**, TLS_AES_256_GCM_SHA384 |
+
+The cipher is TLS_AES_256_GCM_SHA384 in every case. Clients without ML-KEM fall back to X25519.
+
+To enable or disable it by hand, from an elevated PowerShell (it takes effect for new connections
+at once, without a restart):
+
+```powershell
+Enable-TlsEccCurve -Name X25519_MLKEM768 -Position 0
+```
+
+```powershell
+Disable-TlsEccCurve -Name X25519_MLKEM768
+```
+
+Check the list with `Get-TlsEccCurve`: `X25519_MLKEM768` should be first. Group Policy (Network >
+SSL Configuration Settings > ECC Curve Order) overrides both the cmdlets and the installer option.
+
 ---
 
 ## 3. Connecting a SecureVNC server
